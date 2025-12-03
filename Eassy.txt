@@ -1,0 +1,31 @@
+Eassy question :
+
+1. What is the Node.js Event Loop?
+The event loop is what makes Node.js non-blocking and efficient.
+It handles asynchronous operations by delegating tasks to the system and processing their results through callbacks, allowing Node.js to manage thousands of concurrent connections with a single thread.
+
+2. What is Libuv and What Role Does It Play in Node.js?
+English Simple: Libuv is a C library that handles the Event Loop, thread pool, and async operations in Node.js.
+
+3. How Does Node.js Handle Asynchronous Operations Under the Hood?
+Node.js sends async operations to OS or thread pool.
+It continues running other code.
+When finished, the callback goes to the Event Queue.
+Event Loop runs the callback when the call stack is empty
+
+4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+Call Stack : Executes synchronous code one function at a time. It keeps track of the currently executing functions
+Event Queue : Stores callbacks from asynchronous tasks that have completed, such as setTimeout or I/O operations, waiting for their turn to be processed.
+Event Loop :The orchestrator that continuously checks if the Call Stack is empty. If it is, it pushes pending tasks from the Event Queue onto the Call Stack for execution.
+
+
+5. What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+Thread Pool is a group of threads used for blocking tasks. Set size with: UV_THREADPOOL_SIZE=8
+
+
+6. How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+Non-Blocking: Async code like fs.readFile runs without stopping other code.
+Blocking: Sync code like fs.readFileSync stops execution until done.
+
+
+
